@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogo Brani &amp; Discografia — Francesco Bianco</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .jump-bar { display: flex; gap: 16px; margin: 24px 0 40px; flex-wrap: wrap; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; }
+    .filter-btn { font-family: var(--font-mono); font-size: 0.72rem; padding: 6px 12px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; opacity: 0.7; }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; opacity: 1; }
+    .cat-row { display: grid; grid-template-columns: 70px 1fr 1.1fr 130px; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--border-light); align-items: center; }
+    .disc-row { display: grid; grid-template-columns: 70px 1fr 1.1fr 130px; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--border-dark); align-items: center; }
+    @media (max-width: 850px) { .cat-row, .disc-row { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+</head>
+<body>
+
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-top">
+      <a href="index.html" class="nav-logo" style="color: var(--text-dark);">← Torna al Portfolio</a>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">[ MENU + ]</button>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#brani" onclick="chiudiMobileMenu()">Catalogo Brani</a>
+      <a href="#discografia" onclick="chiudiMobileMenu()">Discografia</a>
+      <a href="index.html#contatti">Contatti</a>
+    </nav>
+  </header>
+
+  <!-- SEZIONE 1: CATALOGO COMPLETO DEI BRANI (SFONDO CHIARO) -->
+  <section id="brani" class="sec-light" style="padding-top: 130px;">
+    <div class="container">
+      <span class="eyebrow muted">01 // Repertorio Integrale</span>
+      <h1 class="sec-title">Catalogo Completo dei Brani</h1>
+      <p style="opacity: 0.85;">Indice cronologico di tutte le composizioni e i brani originali, indipendentemente dal genere o dalla destinazione.</p>
+
+      <div class="jump-bar">
+        <a href="#discografia" class="btn">Vai alla Discografia &amp; Pubblicazioni ↓</a>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filtraBrani('tutti', this)">Tutti i brani</button>
+        <button class="filter-btn" onclick="filtraBrani('strumentale', this)">Strumentale / Elettroacustica</button>
+        <button class="filter-btn" onclick="filtraBrani('elettronica', this)">Elettronica / Acusmatica</button>
+        <button class="filter-btn" onclick="filtraBrani('song-rock', this)">Canzoni / Band / Altro</button>
+   <button class="filter-btn" onclick="filtraBrani('sound-design', this)">Sound design</button>
+      </div>
+
+    <div id="contenitore-brani" style="border-top: 1px solid var(--border-light);"></div>
+
+  </section>
+
+    <!-- SEZIONE 2: DISCOGRAFIA & PUBBLICAZIONI (SFONDO SCURO) -->
+  <section id="discografia" class="sec-dark">
+    <div class="container">
+      <span class="eyebrow accent">02 // Uscite &amp; Crediti</span>
+      <h2 class="sec-title">Discografia &amp; Pubblicazioni</h2>
+      <p style="opacity: 0.85;">Album, EP e singoli pubblicati come autore, con band o in veste di produttore.</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filtraDischi('tutti', this)">Tutte le uscite</button>
+        <button class="filter-btn" onclick="filtraDischi('lp', this)">LP</button>
+        <button class="filter-btn" onclick="filtraDischi('ep', this)">EP</button>
+        <button class="filter-btn" onclick="filtraDischi('singoli', this)">Singoli</button>
+      </div>
+
+      <div id="contenitore-dischi" style="border-top: 1px solid var(--border-dark);"></div>
+    </div>
+  </section>
+
+  <script>
+
+const testoGrezzo = `
+sound-design | nessuno | Cotidia, 2026 con Granato, musiche originali per la corografia di Cristiana Maffei
+sound-design | nessuno | Howl: dentro il muro, 2026 con Granato, musiche originali per la corografia di Daniel Di Benedeto
+Elettronica | nessuno | Cosa rimane della roccia, 2025 per voce ed elettronica, con Rosanna Salati
+Strumentale | Fili interrotti, 2024 per violino e fixed media.
+song-rock | uscita | Radice Parte 2, 2024, singolo dei Granato, ed. Aventino Music
+song-rock | uscita | Radice Parte 1, 2024, singolo dei Granato, ed. Aventino Music
+song-rock | uscita | Space oddity - cover, 2027, con Giuseppe Galato e Sergio
+song-rock | uscita | Lampedusa (Se l'uomo resta), 2023, singolo dei Granato, ed. Aventino Music
+song-rock | uscita | Daft image, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |Flying Alex, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |Game melody, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |Thinking on the moon, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |Six, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |Soul Hop, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |We have a dream, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |Watt, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |Compass, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |Fessure, 2023, in Current, disco dei Current, ed. Aventino Music
+song-rock | uscita |Dream on, 2022, singolo di Rosanna Salati
+sound-design | nessuno |​Sonorizzazione per lastra d'acciaio, 2022, sonorizzazione per le opere di Ilaria Paccini, con Granato
+sound-design | nessuno |Cognitive awareness, 2022, performance di danza per la mostra omonima di Alessandro Risuleo, con Granato
+song-rock | uscita |Grano, 2022, in Canzoni per Giovani adulti, disco dei Granato, ed. Aventino music
+song-rock | uscita |Di nuovo, 2022, in Canzoni per Giovani adulti, disco dei Granato, ed. Aventino music
+song-rock | uscita |Complessità, 2022, in Canzoni per Giovani adulti, disco dei Granato, ed. Aventino music
+song-rock | uscita |Enter Price, 2022, in Canzoni per Giovani adulti, disco dei Granato, ed. Aventino music
+song-rock | uscita |In macchina, 2022, in Canzoni per Giovani adulti, disco dei Granato, ed. Aventino music
+song-rock | uscita |Il tempo libero, 2022, in Canzoni per Giovani adulti, disco dei Granato, ed. Aventino music
+song-rock | uscita |Io corro, 2022, in Io corro, EP di Rosanna Salati.
+song-rock | uscita |Sé, 2022, in Io corro, EP di Rosanna Salati.
+song-rock | uscita |Aria di settembre, 2022, in Io corro, EP di Rosanna Salati.
+song-rock | uscita |​Di novo - live al Villaggio globale, 2021, singolo dei Granato, ed. Aventino music
+song-rock | uscita |Il tempo libero - live al Villaggio globale, 2021, singolo dei Granato, ed. Aventino music
+song-rock | uscita |La giostra, 2021, singolo da Canzoni per Giovani adulti, disco dei Granato, ed. Aventino music
+song-rock | uscita |Blues del giorno dopo, 2021, singolo di Rosanna Salati, ed. Aventino Music
+song-rock | uscita |La camera di Viola, 2021, singolo da Canzoni per Giovani adulti, disco dei Granato, ed. Aventino Music
+song-rock | uscita |When I Heard, 2020, singolo di Rosanna Salati, ed. Aventino Music
+song-rock | uscita |Ultra, 2020, singolo dei Granato, ed. Kappabit music
+song-rock | uscita |Europe, 2020, singolo dei Granato, ed. Kappabit music
+sound-design | nessuno | La fiaba dei tre fiori, 2019 sonorizzazione per lo spetacolo di Tiziano Fario
+sound-design | nessuno | 5 grammi, 2019, cortometraggio, musiche e sound design
+song-rock | uscita |Entrata, 2017, in Corrente, disco dei Granato, ed. kappabit music
+song-rock | uscita |Lampedusa, 2017, in Corrente, disco dei Granato, ed. kappabit music
+song-rock | uscita |T.T.T., 2017, in Corrente, disco dei Granato, ed. kappabit music
+song-rock | uscita |I will be, 2017, in Corrente, disco dei Granato, ed. kappabit music
+song-rock | uscita |Corrente, 2017, in Corrente, disco dei Granato, ed. kappabit music
+song-rock | uscita |Uscita, 2017, in Corrente, disco dei Granato, ed. kappabit music
+strumentale | partitura | Tre Episodi di un'attuale vita qualunque, 2017, per tre chitarre elettriche e live electronics
+elettronica | nessuno | La sua lingua e la nostra, 2017 Installazione sonora interattiva.
+elettronca | nessuno | Pot-pourri, le musiche di Studiolo Laps, 2017​, ed. Studiolo laps
+elettronca | nessuno | Live session #7, 2017, con Nu-ma project
+elettronca | nessuno | Proposta n. 5, Medea, 2017, con Isolare
+sound-design | nessuno | Dal dialogo al silenzio, 2017, residenza teatrale con collettivo Nikel
+strumentale | partitura | 8 pezzi, 2016, Per violino e live electronics
+elettronica | nessuno | Non disperdere nell’ambiente, 2016, con Frei
+elettronica | nessuno | Cremoso, 2016, con Frei
+elettronica | nessuno |​ Riproposta n. 1, 2016, con Isolare
+sound-design | nessuno | Dal lieto fine al dialogo, 2016, residenza teatrale con collettivo Nikel
+strumentale | partitura | Suite per violino, 2015, Per violino
+strumentale | partitura | Suite per violino per mano destra, 2015, per iolino
+strumentale | partitura | Studio per violino, 2015, per violino
+strumentale | partitura | Variazioni per violino, 2015, per violino e live electronics
+elettronica | nessuno | S-S-S-H-H-H, 2015 acusmatico, ed. Studiolo laps
+elettronica | nessuno | Improvvisazione II, 2015, con Frei
+elettronica | nessuno | Improvvisazione, 2015, con Isolare
+​elettronica | nessuno | Riproposta n. 3, 2015, con Isolare
+song-rock | uscita | La prospettiva delle cose, 2015 EP di Eli, con Alessandro Cicala
+strumentale | partitura | Homogène, 2014, Per pianoforte e live electronics
+elettronica | uscita | Dittico di una possibilità, 2014, acusmatico, ed. Studiolo laps
+elettronica | nessuno | Live session #6, 2014, con Nu-ma project
+elettronica | nessuno | ​Proposta n.3, Frequently the messages have meaning, 2014, con Isolare
+elettronica | nessuno | Poetics, 2014, con Frei, ed. Studiolo laps
+elettronica | nessuno | Fessure, 2014, con Current
+elettronica | nessuno | Compasso, 2014, con Current
+elettronica | nessuno | Trip-hop, 2014, con Current
+elettronica | nessuno | Watt, 2014, con Current
+elettronica | uscita | In cosa credi?, 2013, acusmatico
+elettronica | uscita | Si spacca, 2013, pubblicato come “Vetri”, acusmatico, ed. Studiolo laps
+sound-design | nessuno | La sabbia sa di marzapane, 2013, radiodramma, ed. Studiolo laps
+elettronica | nessuno | Proposta n.1, performance per corpo e voce elaborata, 2013, con Isolare
+strumentale | partitura | Scaglie (di roccia), 2012, per chitarra classica
+elettronica | uscita | Astratto#1, 2012, acusmatico
+sound-design | nessuno | La panchina, 2012, cortometraggio, musiche e sound design
+sound-design | nessuno | Gioi, il borgo e il percorso delle mura, 2012, documentario
+sound-design | nessuno | Il giorno prima della fine (ep. 2), 2012, web series, musiche
+sound-design | nessuno | Il giorno prima della fine (ep. 1), 2012, web series, musiche
+elettronica | nessuno | Live session #3, 2012, con Nu-ma project
+elettronica | nessuno | Live session #2, 2012, con Nu-ma project
+elettronica | nessuno | Live session #1, 2012, con Nu-ma project
+elettronica | nessuno | Ioha (Nell'alto dei giorni immobili remix), 2011, acusmatico
+elettronica | uscita | Studio 3, 2011, pubblicato come “Cosa rimane della polvere”, acusmatico
+elettronica | uscita | Studio 2-fasce, 2011, pubblicato come “Tappeti e nuvole”, acusmatico
+elettronica | uscita | Studio 1-Battimenti. Anche il suono ha le rughe, 2011, acusmatico
+sound-design | nessuno | Deprez on my mind, 2010, brano per documentario Treccani
+elettronica | uscita | Me in electro, 2010, acusmatico
+elettronica | nessuno | Ex-post, 2010, Sonorizzazione, ed. Studiolo laps
+song-rock | nessuno | Elementi, 2010, in Alla ricerca, disco dei Trequarti
+song-rock | nessuno | Arte, 2010, in Alla ricerca, disco dei Trequarti
+song-rock | nessuno | Allungo, 2010, in Alla ricerca, disco dei Trequarti
+song-rock | nessuno | Gesti, 2010, in Alla ricerca, disco dei Trequarti
+song-rock | nessuno | Recherche, 2010, in Alla ricerca, disco dei Trequarti
+song-rock | nessuno | Nu, 2010, in Alla ricerca, disco dei Trequarti
+song-rock | nessuno | Visione di noi, 2010, in Alla ricerca, disco dei Trequarti
+song-rock | nessuno | Ascoltate, 2010, in Alla ricerca, disco dei Trequarti
+song-rock | nessuno | Dub Caroo, 2009, brano per cortometraggio
+sound-design | nessuno | Jump-cut, 2008, cortometraggio, realizzazione della colonna sonora
+elettronica | nessuno | Recherche, 2007, con Numa project
+elettronica | nessuno | Allungo, 2007, con Numa project
+song-rock | nessuno | Quello che conosciamo, 2007, con Obeo​
+song-rock | nessuno | Mudejar, 2007, con Obeo
+`;
+
+const box = document.getElementById('contenitore-brani');
+testoGrezzo.trim().split('\n').forEach(riga => {
+  let pulita = riga.replace(/^[-•*]\s*/, '').trim();
+  if (!pulita) return;
+
+  let cat = '';
+  let azione = '';
+
+  // Legge categoria e azione separate da "|"
+  if (pulita.includes('|')) {
+    const partiPipe = pulita.split('|');
+    cat = partiPipe[0].trim().toLowerCase();
+    
+    if (partiPipe.length >= 3) {
+      azione = partiPipe[1].trim().toLowerCase();
+      pulita = partiPipe.slice(2).join('|').trim();
+    } else {
+      pulita = partiPipe[1].trim();
+    }
+  }
+
+  const matchAnno = pulita.match(/\b(20\d{2})\b/);
+  const anno = matchAnno ? matchAnno[1] : '—';
+  const parti = pulita.split(',');
+  const titolo = parti[0].trim();
+  
+  // Pulizia virgola e maiuscola iniziale nelle info
+  let info = parti.slice(1).join(',').replace(anno, '').replace(/^[,\s]+/, '').trim();
+  if (info) info = info.charAt(0).toUpperCase() + info.slice(1);
+
+  // Fallback automatico se non scrivi la categoria
+  if (!cat) {
+    cat = 'elettronica';
+    if (/violino|pianoforte|chitarra classica|quartetto|ensemble|chitarre elettriche/i.test(info)) cat = 'strumentale';
+    else if (/granato|current|salati|trequarti|obeo|singolo|disco/i.test(info)) cat = 'song-rock';
+  }
+
+  // Fallback automatico se non scrivi l'azione
+  if (!azione) {
+    azione = (cat === 'strumentale') ? 'partitura' : 'uscita';
+  }
+
+  // Costruzione del link finale
+  let linkHtml = '';
+  if (azione === 'partitura') {
+    linkHtml = `<a href="index.html#contatti" style="text-decoration:underline;">Partitura →</a>`;
+  } else if (azione === 'uscita') {
+    linkHtml = `<a href="#discografia" style="text-decoration:underline;">Uscita ↓</a>`;
+  }
+
+  box.innerHTML += `
+    <div class="cat-row" data-brano="${cat}">
+      <span class="mono-sm">${anno}</span>
+      <div><strong>${titolo}</strong> <span class="tag" style="margin-left:8px;">${cat.toUpperCase()}</span></div>
+      <div class="mono-sm">${info}</div>
+      <div class="mono-sm" style="text-align:right;">${linkHtml}</div>
+    </div>`;
+});
+
+const testoDiscografia = `
+LP
+Quattro brani per violino ed elettronica, 2026, produzione per ed. Ema Vinci Contemporanea; violino Giuseppe Crosta | https://open.spotify.com/intl-it/album/58kaqMepLdOhAQ1c9tenJg?si=sBbsKR-eSEaoEsdyK0gGcg
+- 8 pezzi di Francesaco Bianco
+- Microcromie di interferenze di Giovanni Cospito
+- Fili bianco velati di Adriano Guarnieri
+- Arco segreto di Francesco Telli
+
+SINGOLI
+Radice parte 2 - Live Metrocore, 2025, Granato, ed. Aventino music (Videoclip di Minimal Triangle Film) | https://youtu.be/fBy3OXbisTA?is=-pYIPpx2yOQzB7Mq
+
+Radice parte 1 - Live Metrocore, 2024, Granato, ed. Aventino music (Videoclip di Minimal Triangle Film) | https://youtu.be/9g6C2putHUY?is=8Pi6Kq-TgyqTf7qi
+
+LP
+Cosa rimane della polvere, 2024, ed. Aventino music | https://open.spotify.com/intl-it/album/6UPHoWLwrzSFDApWPbkj3h?si=VzkwPBewQBSOtdgsf4rSaw
+- Me in electro
+- Anche il suono ha le rughe
+- Tappeti e nuvole
+- cosa timane della polvere
+- Vetri 
+- Astratto#1
+- Incomputo per un’opera
+- In cosa credi?
+- Dittico di una possibilità  
+
+SINGOLI
+Lampedusa (Se L'Uomo Resta), 2023, Granato, ed. Aventino music | https://youtu.be/tA-AQiGfYig?is=NE0z9ute4v2qrhZE
+
+LP
+Current, 2023, Current, ed. Aventino Music | https://open.spotify.com/intl-it/artist/7vCmTkv6r9Y0DaICCCsa40?si=6seyCXllQ2KOYkJruGyQTA
+- Daft image
+- Flying Alex
+- Game melody
+- Thinking on the moon
+- Six
+- Soul Hop
+- We have a dream
+- Watt
+- Compass
+- Fessure
+
+
+EP
+Canzoni per giovani adulti, 2023, Granato, Vinile edizione limitata
+- Il tempo libero
+- Complessità
+- In macchina
+- La giostra 
+
+LP
+Canzoni per giovani adulti, 2022, Granato, ed. Aventino Music | https://open.spotify.com/intl-it/album/3SpHa6ZZ5KqQQJQqX7EjdB?si=-i61-SchRuGdCuEYz17dfw
+- Grano
+- Di nuovo
+- Complessità
+- Enter Price
+- In macchina
+- Il tempo libero
+- La giostra
+- La camera di Viola
+
+SINGOLI
+Dream on, 2022, Rosanna Salati | https://rosannasalati.bandcamp.com/track/dream-on
+
+EP
+Io corro, 2022, Rosanna Salati | https://open.spotify.com/intl-it/album/7jx2067b87cuBtOkuM57gO?si=Wh5JasfLSxi3sChomo6njQ
+- Io corro
+- Sé
+- Aria di settembre
+
+SINGOLI
+Di nuovo - Live al Villaggio globale, 2021, Granato, ed. Aventino music (Videoclip di Minimal Triangle Film) | https://youtu.be/UEwogqspCUk?is=qD0TcSlLm0C_KdNb
+
+Il tempo libero - Live al Villaggio globale, 2021, Granato, ed. Aventino music (Videoclip di Minimal Triangle Film) | https://youtu.be/RJ2rClzZaqk?is=KK7GeYtDNizXzd09
+
+La giostra, 2021, Granato, ed. Aventino miusic (videoclip di Wiktor Bak) | https://youtu.be/P3cua-NjPKk?is=IzZh7HSvv6l8meVq
+
+La camera di Viola, 2021,  Granato, ed. Aventino miusic (videoclip di Accursio Graffeo) | https://youtu.be/_nvk_cXx6kE?is=-TKYQA8Oe9hAorhl
+
+Blues del giorno dopo, 2021, Rosanna Salati, ed. Aventino Music | https://open.spotify.com/intl-it/track/5ZoO0PivwYuFSs3PyW3pZf?si=a20e4ae53746421b
+
+Un giorno in più, 2021, Rosanna Salati, ed. Aventino Music | https://open.spotify.com/album/5FkZiyOjnlbCN9PzvlOpkr?si=YlW0hQm8Rn2atI4IIMEEkA
+
+When I Heard, 2020, Rosanna Salati, ed. Aventino Music | https://open.spotify.com/intl-it/track/5FKkeY9fLF06WrN8DsbY5H?si=5f6993f02bf74c54
+
+Ultra, 2020, Granato, ed. Kappabit music (videoclip di Produzioni Amenic)| https://youtu.be/lbyrslUAFCc?is=7OzFTLATrU5T0k6Y
+
+Europe, 2020, Granato, ed. Kappabit music (videoclip di Industrial television) | https://youtu.be/rchJSeHDH5M?is=1XY10rs2nnibyeEg
+
+LP
+Corrente, 2017, Granato, ed. Kappabit Music | https://open.spotify.com/album/6BZmGh7CcXbgHUGYdlRTXC?si=QH7BEwSgRdaDvq9AWEx1Eg
+- Entrata
+- Lampedusa
+- T.T.T.
+- I will be
+- Corrente
+- Uscita​​
+
+EP
+La prospettiva delle cose, 2014, Eli | https://open.spotify.com/intl-it/artist/7yEkUljXQVVKe4SkO3RjHP?si=8DriTIgsRVKWk_Rv9PNYlA
+- Tra piaghe rossetti
+- Impermeabile
+- Aria
+- La prospettiva delle cose​
+
+`;
+
+const boxDischi = document.getElementById('contenitore-dischi');
+let catCorrente = 'lp';
+let dischiParsed = [];
+
+testoDiscografia.trim().split('\n').forEach(riga => {
+  const r = riga.trim();
+  if (!r) return;
+  if (/^(LP|EP|SINGOLI)$/i.test(r)) {
+    catCorrente = r.toLowerCase();
+  } else if (r.startsWith('-') && dischiParsed.length > 0) {
+    dischiParsed[dischiParsed.length - 1].tracce.push(r.replace(/^-\s*/, ''));
+  } else {
+    const [testo, url] = r.split('|').map(s => s.trim());
+    const matchAnno = testo.match(/\b(20\d{2})\b/);
+    const anno = matchAnno ? matchAnno[1] : '—';
+    const parti = testo.split(',');
+    const titolo = parti[0].trim();
+    let info = parti.slice(1).join(',').replace(anno, '').replace(/^[,\s]+/, '').trim();
+    if (info) info = info.charAt(0).toUpperCase() + info.slice(1);
+    dischiParsed.push({ cat: catCorrente, anno, titolo, info, url: url || '', tracce: [] });
+  }
+});
+
+dischiParsed.forEach(d => {
+  const linkHtml = d.url ? `<a href="${d.url}" target="_blank" rel="noopener" style="color:var(--accent);">Ascolta ↗</a>` : '';
+  const trackHtml = d.tracce.length > 0
+    ? `<details style="margin-top:8px;"><summary class="mono-sm" style="cursor:pointer;">+ Tracklist (${d.tracce.length})</summary><p class="mono-sm" style="margin-top:6px; opacity:0.8;">${d.tracce.join(' · ')}</p></details>`
+    : '';
+
+  boxDischi.innerHTML += `
+    <div class="disc-row" data-disco="${d.cat}">
+      <span class="mono-sm">${d.anno}</span>
+      <div><strong>${d.titolo}</strong> <span class="tag" style="margin-left:8px;">${d.cat.toUpperCase()}</span>${trackHtml}</div>
+      <div class="mono-sm">${d.info}</div>
+      <div class="mono-sm" style="text-align:right;">${linkHtml}</div>
+    </div>`;
+});
+
+
+    function filtraBrani(cat, btn) {
+      btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.cat-row').forEach(r => {
+        r.style.display = (cat === 'tutti' || r.getAttribute('data-brano') === cat) ? '' : 'none';
+      });
+    }
+
+    function filtraDischi(cat, btn) {
+      btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.disc-row').forEach(r => {
+        r.style.display = (cat === 'tutti' || r.getAttribute('data-disco') === cat) ? '' : 'none';
+      });
+    }
+
+    function toggleMobileMenu() {
+      const links = document.getElementById('navLinks');
+      const btn = document.querySelector('.menu-toggle');
+      links.classList.toggle('open');
+      btn.innerText = links.classList.contains('open') ? '[ CHIUDI × ]' : '[ MENU + ]';
+    }
+
+    function chiudiMobileMenu() {
+      const links = document.getElementById('navLinks');
+      const btn = document.querySelector('.menu-toggle');
+      links.classList.remove('open');
+      btn.innerText = '[ MENU + ]';
+    }
+  </script>
+</body>
+</html>

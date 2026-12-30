@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYSTEM_VOID // 1997.EXE</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body {
+      background-color: #000000;
+      background-image: linear-gradient(rgba(0, 255, 0, 0.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 255, 0, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #00FF00;
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 16px;
+    }
+
+    /* BARRA TERMINALE SUPERIORE */
+    .sys-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #00FF00;
+      background: #000;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 50;
+    }
+    .esc-btn {
+      background: #FF0000;
+      color: #FFFFFF;
+      padding: 4px 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* AREA FINESTRE */
+    .desktop {
+      position: relative;
+      width: 100%;
+      min-height: 82vh;
+    }
+
+    /* FINESTRA STILE WINDOWS 95 */
+    .win95 {
+      position: absolute;
+      width: 310px;
+      background: #C0C0C0;
+      color: #000000;
+      border-top: 2px solid #FFFFFF;
+      border-left: 2px solid #FFFFFF;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.8);
+      z-index: 10;
+    }
+    .win-title {
+      background: #000080;
+      color: #FFFFFF;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: move;
+      touch-action: none;
+    }
+    .win-close {
+      background: #C0C0C0;
+      color: #000;
+      border-top: 1px solid #fff;
+      border-left: 1px solid #fff;
+      border-right: 1px solid #404040;
+      border-bottom: 1px solid #404040;
+      padding: 0 5px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .win-body {
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .win-screen {
+      background: #FFFFFF;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #FFFFFF;
+      border-bottom: 2px solid #FFFFFF;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .btn-95 {
+      background: #C0C0C0;
+      color: #000;
+      border-top: 2px solid #FFFFFF;
+      border-left: 2px solid #FFFFFF;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      padding: 6px 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    .btn-95:active, .btn-95.active {
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #FFFFFF;
+      border-bottom: 2px solid #FFFFFF;
+      background: #A8A8A8;
+    }
+    .link-90 {
+      color: #0000EE;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .win95 {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100%;
+        margin-bottom: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sys-bar">
+    <span>&gt; PARTITURA_APERTA_97.EXE // NODO SONORO</span>
+    <a href="index.html" class="esc-btn">[X] ESC -&gt; PORTFOLIO</a>
+  </div>
+
+  <div class="desktop" id="desktop">
+
+    <!-- FINESTRA 1: GENERATORE DRONE -->
+    <div class="win95" id="w1" style="top: 20px; left: 20px;">
+      <div class="win-title" onmousedown="dragStart(event, 'w1')" ontouchstart="dragStart(event, 'w1')">
+        <span>oscillatore_55hz.exe</span>
+        <span class="win-close" onclick="this.parentElement.parentElement.style.display='none'">X</span>
+      </div>
+      <div class="win-body">
+        <div class="win-screen">
+          <strong>NODO 01 // BORDONE GRAVE</strong><br>
+          Frequenza: 55.00 Hz (La1)<br>
+          Stato: <span id="stato-drone" style="color: #800000;">INATTIVO</span>
+        </div>
+        <button class="btn-95" id="btn-drone" onclick="toggleDrone()">[ ATTIVA / STOP ]</button>
+      </div>
+    </div>
+
+    <!-- FINESTRA 2: IPERTESTO POETICO -->
+    <div class="win95" id="w2" style="top: 60px; left: 360px; width: 340px;">
+      <div class="win-title" onmousedown="dragStart(event, 'w2')" ontouchstart="dragStart(event, 'w2')">
+        <span>frammento_poetico.txt — Blocco note</span>
+        <span class="win-close" onclick="this.parentElement.parentElement.style.display='none'">X</span>
+      </div>
+      <div class="win-body">
+        <div class="win-screen" id="testo-iper">
+          Ogni suono lascia un residuo nella stanza anche quando la corda smette di vibrare.<br><br>
+          Scegli una direzione:<br>
+          &gt; <span class="link-90" onclick="cambiaTesto(1)">il_rumore_di_fondo.sys</span><br>
+          &gt; <span class="link-90" onclick="cambiaTesto(2)">memoria_magnetica.dat</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINESTRA 3: IMPULSI ALEATORI -->
+    <div class="win95" id="w3" style="top: 250px; left: 50px;">
+      <div class="win-title" onmousedown="dragStart(event, 'w3')" ontouchstart="dragStart(event, 'w3')">
+        <span>generatore_impulsi.wav</span>
+        <span class="win-close" onclick="this.parentElement.parentElement.style.display='none'">X</span>
+      </div>
+      <div class="win-body">
+        <div class="win-screen">
+          <strong>NODO 02 // ARMONICI ALEATORI</strong><br>
+          Genera impulsi sinusoidali casuali nello spazio.<br>
+          Stato: <span id="stato-impulsi" style="color: #800000;">SILENZIO</span>
+        </div>
+        <button class="btn-95" id="btn-impulsi" onclick="toggleImpulsi()">[ AVVIA SEQUENZA ]</button>
+      </div>
+    </div>
+
+    <!-- FINESTRA 4: POP-UP DI SISTEMA -->
+    <div class="win95" id="w4" style="top: 290px; left: 410px; width: 290px;">
+      <div class="win-title" onmousedown="dragStart(event, 'w4')" ontouchstart="dragStart(event, 'w4')">
+        <span>ALERT_MEMORIA.EXE</span>
+        <span class="win-close" onclick="this.parentElement.parentElement.style.display='none'">X</span>
+      </div>
+      <div class="win-body">
+        <p style="margin-bottom: 12px;">
+          <strong>[!] ATTENZIONE:</strong><br>
+          Stai eseguendo una partitura aperta. Nessun ascoltatore sentirà mai esattamente la stessa combinazione.
+        </p>
+        <button class="btn-95" onclick="suonaPing()">[ GENERA IMPULSO ]</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* MOTORE AUDIO GENERATIVO (WEB AUDIO API) */
+    let audioCtx = null;
+    let droneOsc = null;
+    let droneGain = null;
+    let impulsiTimer = null;
+
+        function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const buffer = audioCtx.createBuffer(1, 1, 22050);
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audioCtx.destination);
+      source.start(0);
+    }
+
+
+    function toggleDrone() {
+      initAudio();
+      const stato = document.getElementById('stato-drone');
+      const btn = document.getElementById('btn-drone');
+      if (!droneOsc) {
+        droneOsc = audioCtx.createOscillator();
+        droneGain = audioCtx.createGain();
+        droneOsc.type = 'sawtooth';
+        droneOsc.frequency.setValueAtTime(55, audioCtx.currentTime);
+        
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(140, audioCtx.currentTime);
+
+        droneGain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        droneOsc.connect(filter);
+        filter.connect(droneGain);
+        droneGain.connect(audioCtx.destination);
+        droneOsc.start();
+
+        stato.innerText = 'ATTIVO (55Hz)';
+        stato.style.color = '#006600';
+        btn.classList.add('active');
+      } else {
+        droneOsc.stop();
+        droneOsc.disconnect();
+        droneOsc = null;
+        stato.innerText = 'INATTIVO';
+        stato.style.color = '#800000';
+        btn.classList.remove('active');
+      }
+    }
+
+    function suonaPing() {
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const freqs = [220, 330, 440, 587.33, 659.25, 880, 1174.66];
+      const f = freqs[Math.floor(Math.random() * freqs.length)];
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.9);
+    }
+
+    function toggleImpulsi() {
+      initAudio();
+      const stato = document.getElementById('stato-impulsi');
+      const btn = document.getElementById('btn-impulsi');
+      if (!impulsiTimer) {
+        suonaPing();
+        impulsiTimer = setInterval(suonaPing, 1600);
+        stato.innerText = 'IN ESECUZIONE';
+        stato.style.color = '#006600';
+        btn.classList.add('active');
+      } else {
+        clearInterval(impulsiTimer);
+        impulsiTimer = null;
+        stato.innerText = 'SILENZIO';
+        stato.style.color = '#800000';
+        btn.classList.remove('active');
+      }
+    }
+
+    /* IPERTESTO POETICO */
+    function cambiaTesto(n) {
+      suonaPing();
+      const box = document.getElementById('testo-iper');
+      if (n === 1) {
+        box.innerHTML = 'Il silenzio in studio non esiste: c’è sempre il ronzio elettrico di un trasformatore che tiene insieme la stanza.<br><br>&gt; <span class="link-90" onclick="cambiaTesto(0)">torna_all_origine.txt</span>';
+      } else if (n === 2) {
+        box.innerHTML = 'Scrivere musica è incidere un solco temporaneo su un nastro che continua a girare.<br><br>&gt; <span class="link-90" onclick="cambiaTesto(0)">torna_all_origine.txt</span>';
+      } else {
+        box.innerHTML = 'Ogni suono lascia un residuo nella stanza anche quando la corda smette di vibrare.<br><br>Scegli una direzione:<br>&gt; <span class="link-90" onclick="cambiaTesto(1)">il_rumore_di_fondo.sys</span><br>&gt; <span class="link-90" onclick="cambiaTesto(2)">memoria_magnetica.dat</span>';
+      }
+    }
+
+    /* FINESTRE TRASCINABILI (DESKTOP & IPAD TOUCH) */
+    let activeWin = null, offsetX = 0, offsetY = 0, zCounter = 20;
+
+    function dragStart(e, id) {
+      activeWin = document.getElementById(id);
+      zCounter++;
+      activeWin.style.zIndex = zCounter;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      offsetX = clientX - activeWin.offsetLeft;
+      offsetY = clientY - activeWin.offsetTop;
+      document.addEventListener('mousemove', dragMove);
+      document.addEventListener('mouseup', dragEnd);
+      document.addEventListener('touchmove', dragMove, { passive: false });
+      document.addEventListener('touchend', dragEnd);
+    }
+
+    function dragMove(e) {
+      if (!activeWin) return;
+      if (e.cancelable) e.preventDefault();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      activeWin.style.left = (clientX - offsetX) + 'px';
+      activeWin.style.top = (clientY - offsetY) + 'px';
+    }
+
+    function dragEnd() {
+      activeWin = null;
+      document.removeEventListener('mousemove', dragMove);
+      document.removeEventListener('mouseup', dragEnd);
+      document.removeEventListener('touchmove', dragMove);
+      document.removeEventListener('touchend', dragEnd);
+    }
+  </script>
+</body>
+</html>
