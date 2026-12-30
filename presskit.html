@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Press Kit — Francesco Bianco</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-family: 'Space Grotesk', sans-serif; background: #222; color: #181818; line-height: 1.5; }
+    
+    /* FOGLIO A4 ESATTO */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 18mm 20mm;
+      margin: 10mm auto;
+      background: #F5F4F0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      overflow: hidden;
+    }
+    .page-dark { background: #121212; color: #EAEAEA; }
+
+    .mono { font-family: 'Space Mono', monospace; font-size: 8.5pt; letter-spacing: 0.08em; }
+    .eyebrow { font-family: 'Space Mono', monospace; font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; color: #7A7A7A; display: block; margin-bottom: 6px; }
+    .accent { color: #E03C1F; }
+    
+    h1 { font-size: 30pt; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 10px; }
+    h2 { font-size: 18pt; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 12px; border-bottom: 1px solid currentColor; padding-bottom: 6px; }
+    h3 { font-size: 11pt; font-weight: 700; margin-bottom: 6px; }
+    p { font-size: 9.5pt; margin-bottom: 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
+    .photo-slot { width: 100%; height: 115mm; border: 1px solid #181818; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 8pt; color: #7A7A7A; overflow: hidden; margin: 10mm 0; }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(115%); }
+
+    .list-item { padding: 6px 0; border-bottom: 1px solid rgba(122,122,122,0.25); font-size: 9pt; }
+    .box-quote { border-left: 2px solid #E03C1F; padding-left: 10px; margin-bottom: 12px; font-style: italic; font-size: 9.2pt; }
+    .page-footer { border-top: 1px solid rgba(122,122,122,0.3); padding-top: 6px; display: flex; justify-content: space-between; font-family: 'Space Mono', monospace; font-size: 7.5pt; color: #7A7A7A; }
+
+    @media print {
+      body { background: none; }
+      .page { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGINA 1: COPERTINA -->
+  <div class="page">
+    <div>
+      <span class="eyebrow accent">PRESS KIT // DOSSIER ARTISTICO 2026</span>
+      <h1>Francesco Bianco</h1>
+      <p style="font-size: 11.5pt; max-width: 155mm;">
+        Compositore, produttore e polistrumentista attivo tra scrittura contemporanea, elettroacustica, sound design (<strong>Bianco Sporco</strong>) e ricerca rock/alternative (<strong>Granato</strong>).
+      </p>
+      <div class="photo-slot">
+        <!-- Sostituisci con: <img src="img/ritratto.jpg" alt="Francesco Bianco"> -->
+        [INSERISCI RITRATTO UFFICIALE B/N]
+      </div>
+    </div>
+
+    <div>
+      <div class="grid-2" style="margin-bottom: 8mm;">
+        <div class="mono">
+          <strong>CONTATTI &amp; BOOKING</strong><br>
+          info@tuodominio.it<br>
+          www.francescobianco.org
+        </div>
+        <div class="mono">
+          <strong>PROGETTI &amp; PIATTAFORME</strong><br>
+          Bianco Sporco · Granato · Studiolo Laps<br>
+          Bandcamp / Spotify / SoundCloud
+        </div>
+      </div>
+      <div class="page-footer">
+        <span>FRANCESCO BIANCO — PRESS KIT</span>
+        <span>01 / 04</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGINA 2: BIOGRAFIE BILINGUI (IT / EN) -->
+  <div class="page">
+    <div>
+      <span class="eyebrow">01 // BIOGRAFIE UFFICIALI</span>
+      <h2>Biografia (IT / EN)</h2>
+
+      <div class="grid-2">
+        <!-- ITALIANO -->
+        <div>
+          <h3 class="accent mono">BIO BREVE (PROGRAMMI DI SALA)</h3>
+          <p>
+            Francesco Bianco è un compositore, produttore e polistrumentista la cui ricerca si muove lungo il confine tra musica contemporanea, elettroacustica e produzione discografica indipendente. Dopo gli studi accademici in musicologia e musica elettronica, sviluppa un linguaggio in cui l'analisi timbrica dialoga con la fisicità del suono rock e della sala di regia. È fondatore del progetto di produzione e sound design <strong>Bianco Sporco</strong> e membro della band <strong>Granato</strong>.
+          </p>
+
+          <h3 class="accent mono" style="margin-top: 6mm;">BIO ESTESA</h3>
+          <p>
+            Attivo tra scrittura strumentale, ricerca acusmatica e scena rock/alternative, Francesco Bianco indaga le zone di frizione tra rigore formale e materia sonora grezza. Le sue opere sono state eseguite in festival e rassegne dedicate alla nuova musica, con pubblicazioni per etichette e netlabel tra cui Aventino Music, Kappabit Music e Studiolo Laps.
+          </p>
+          <p>
+            Parallelamente all'attività compositiva e concertistica con i <strong>Granato</strong> (con cui pubblica tra gli altri gli album <em>Corrente</em> e <em>Canzoni per giovani adulti</em>), cura produzioni artistiche, colonne sonore e architetture DSP in ambito Max/MSP e Max for Live sotto la firma <strong>Bianco Sporco</strong>.
+          </p>
+        </div>
+
+        <!-- INGLESE -->
+        <div>
+          <h3 class="accent mono">SHORT BIO (PROGRAM NOTES)</h3>
+          <p>
+            Francesco Bianco is a composer, producer, and multi-instrumentalist working across contemporary classical writing, electroacoustic music, and independent record production. Following academic studies in composition and electronic music, he developed a sonic language where timbral analysis meets the physical energy of rock and studio production. He is the founder of the production and sound design studio <strong>Bianco Sporco</strong> and member of the band <strong>Granato</strong>.
+          </p>
+
+          <h3 class="accent mono" style="margin-top: 6mm;">EXTENDED BIO</h3>
+          <p>
+            Operating between instrumental writing, acousmatic research, and the alternative rock scene, Francesco Bianco explores the friction between formal rigor and raw sonic matter. His works have been performed in festivals dedicated to new music, with releases on Aventino Music, Kappabit Music, and Studiolo Laps.
+          </p>
+          <p>
+            Alongside his compositional work and live activity with <strong>Granato</strong> (releasing albums including <em>Corrente</em> and <em>Canzoni per giovani adulti</em>), he leads artistic productions, film/theater scores, and custom spectral DSP tools in Max/MSP and Max for Live under the moniker <strong>Bianco Sporco</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>FRANCESCO BIANCO — BIOGRAPHY</span>
+      <span>02 / 04</span>
+    </div>
+  </div>
+
+  <!-- PAGINA 3: SELEZIONE OPERE & PRODUZIONI (SFONDO SCURO) -->
+  <div class="page page-dark">
+    <div>
+      <span class="eyebrow accent">02 // REPERTORIO &amp; CREDITI</span>
+      <h2>Opere &amp; Discografia Selezionata</h2>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="mono accent">COMPOSIZIONI &amp; RICERCA</h3>
+          <div class="list-item"><strong>2024 — Fili interrotti</strong><br><span class="mono">Violino e fixed media</span></div>
+          <div class="list-item"><strong>2017 — Tre Episodi di un'attuale vita qualunque</strong><br><span class="mono">Tre chitarre elettriche e live electronics</span></div>
+          <div class="list-item"><strong>2017 — La sua lingua e la nostra</strong><br><span class="mono">Installazione sonora interattiva</span></div>
+          <div class="list-item"><strong>2016 — 8 pezzi</strong><br><span class="mono">Violino e live electronics</span></div>
+          <div class="list-item"><strong>2015 — S-S-S-H-H-H</strong><br><span class="mono">Acusmatico (ed. Studiolo Laps)</span></div>
+          <div class="list-item"><strong>2014 — Homogène</strong><br><span class="mono">Pianoforte e live electronics</span></div>
+          <div class="list-item"><strong>2014 — Poetics (Frei)</strong><br><span class="mono">Elettroacustica (ed. Studiolo Laps)</span></div>
+        </div>
+
+        <div>
+          <h3 class="mono accent">DISCOGRAFIA &amp; PRODUZIONI</h3>
+          <div class="list-item"><strong>2024 — Cosa rimane della polvere</strong> (LP)<br><span class="mono">Francesco Bianco · ed. Aventino Music</span></div>
+          <div class="list-item"><strong>2023 — Current</strong> (LP)<br><span class="mono">Current · ed. Aventino Music</span></div>
+          <div class="list-item"><strong>2022 — Canzoni per giovani adulti</strong> (LP)<br><span class="mono">Granato · ed. Aventino Music</span></div>
+          <div class="list-item"><strong>2022 — Io corro</strong> (EP)<br><span class="mono">Rosanna Salati · Produzione &amp; Arrangiamento</span></div>
+          <div class="list-item"><strong>2019 — 5 grammi</strong><br><span class="mono">Cortometraggio · Musiche originali e Sound Design</span></div>
+          <div class="list-item"><strong>2017 — Corrente</strong> (LP)<br><span class="mono">Granato · ed. Kappabit Music</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CATALOGO COMPLETO SU WWW.FRANCESCOBIANCO.ORG</span>
+      <span>03 / 04</span>
+    </div>
+  </div>
+
+  <!-- PAGINA 4: RASSEGNA STAMPA, MATERIALI & RIDER -->
+  <div class="page">
+    <div>
+      <span class="eyebrow">03 // STAMPA &amp; SCHEDA TECNICA</span>
+      <h2>Rassegna Stampa &amp; Media</h2>
+
+      <div style="margin-bottom: 10mm;">
+        <h3 class="mono accent">CITAZIONI &amp; RECENSIONI</h3>
+        <div class="box-quote">
+          "Inserisci qui una citazione tratta da una recensione su Cosa rimane della polvere, Granato o un'esecuzione contemporanea." — <span class="mono">Nome Testata / Autore</span>
+        </div>
+        <div class="box-quote">
+          "Seconda citazione breve che evidenzi il dialogo tra ricerca timbrica, elettronica e scrittura rock." — <span class="mono">Nome Testata / Autore</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="mono accent">FOTO STAMPA AD ALTA RISOLUZIONE</h3>
+          <p>
+            Le fotografie ufficiali (ritratti verticali/orizzontali, studio e live a 300 DPI) sono scaricabili dalla cartella stampa digitale al seguente indirizzo:
+          </p>
+          <p class="mono" style="border: 1px solid #181818; padding: 8px; margin-top: 6px;">
+            [INSERISCI QUI LINK GOOGLE DRIVE FOTO HD]
+          </p>
+        </div>
+
+        <div>
+          <h3 class="mono accent">NOTE TECNICHE LIVE (SOLO / ELETTROACUSTICA)</h3>
+          <p>
+            <strong>Setup base:</strong> Sistema laptop + scheda audio multicanale, controller MIDI, chitarra elettrica / effettistica analogica.<br>
+            <strong>Diffusione:</strong> Sistema stereo o quadrifonico (4 canali discreti) + 2 monitor di palco.<br>
+            <em>Rider dettagliato Granato disponibile su richiesta.</em>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>CONTATTI: INFO@TUODOMINIO.IT</span>
+      <span>04 / 04</span>
+    </div>
+  </div>
+
+</body>
+</html>
+
