@@ -214,23 +214,18 @@
     let audioCtx = null;
     let droneOsc = null;
     let droneGain = null;
+	 let lfoOsc = null;
+	 let lfoGain = null;
     let impulsiTimer = null;
 
-        function initAudio() {
+    function initAudio() {
       if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
       if (audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
-      const buffer = audioCtx.createBuffer(1, 1, 22050);
-      const source = audioCtx.createBufferSource();
-      source.buffer = buffer;
-      source.connect(audioCtx.destination);
-      source.start(0);
     }
-
 
     function toggleDrone() {
       initAudio();
@@ -241,16 +236,26 @@
         droneGain = audioCtx.createGain();
         droneOsc.type = 'sawtooth';
         droneOsc.frequency.setValueAtTime(55, audioCtx.currentTime);
-        
+
+        lfoOsc = audioCtx.createOscillator();
+        lfoGain = audioCtx.createGain();
+        lfoOsc.type = 'sine';
+        lfoOsc.frequency.setValueAtTime(55.3, audioCtx.currentTime);
+
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.setValueAtTime(140, audioCtx.currentTime);
 
-        droneGain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        droneGain.gain.setValueAtTime(0.24, audioCtx.currentTime);
+        lfoGain.gain.setValueAtTime(0.24, audioCtx.currentTime);
+
         droneOsc.connect(filter);
+		  lfoOsc.connect(filter);
+		  
         filter.connect(droneGain);
         droneGain.connect(audioCtx.destination);
         droneOsc.start();
+		  lfoOsc.start();
 
         stato.innerText = 'ATTIVO (55Hz)';
         stato.style.color = '#006600';
@@ -259,6 +264,10 @@
         droneOsc.stop();
         droneOsc.disconnect();
         droneOsc = null;
+
+		  lfoOsc.stop();
+        lfoOsc.disconnect();
+        lfoOsc = null;
         stato.innerText = 'INATTIVO';
         stato.style.color = '#800000';
         btn.classList.remove('active');
